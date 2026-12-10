@@ -17,7 +17,7 @@
     "dotenv": "^16.4.5",
     "jsonc-parser": "^3.2.0",
     "semver": "7.5.2",
-    "vscode-languageclient": "^10.0.0-next.13"
+    "vscode-languageclient": "^12.0.0"
   },
   "devDependencies": {
     "@types/semver": "7.3.9",
