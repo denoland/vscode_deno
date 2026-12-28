@@ -200,6 +200,18 @@ export function startLanguageServer(
         outputChannel: extensionContext.outputChannel,
         middleware: {
           workspace: {
+            didChangeWorkspaceFolders: async (event, next) => {
+              const wasCurrentClient = extensionContext.client === client;
+              try {
+                await next(event);
+              } catch (error) {
+                // A replacement client gets the current folders at startup.
+                // Only ignore failures from a client we stopped in the meantime.
+                if (!wasCurrentClient || extensionContext.client === client) {
+                  throw error;
+                }
+              }
+            },
             configuration: (params, token, next) => {
               const response =
                 (next(params, token) as Record<string, unknown>[]).map((item) =>
