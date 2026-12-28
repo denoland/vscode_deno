@@ -6,6 +6,7 @@ import {
   ENABLEMENT_FLAG,
   EXTENSION_NS,
   LANGUAGE_CLIENT_NAME,
+  MARKDOWN_LANGUAGE_ALIASES,
 } from "./constants";
 import { DenoTextDocumentContentProvider, SCHEME } from "./content_provider";
 import { DenoDebugConfigurationProvider } from "./debug_config_provider";
@@ -97,6 +98,10 @@ export async function activate(
       { scheme: "file", language: "json" },
       { scheme: "file", language: "jsonc" },
       { scheme: "file", language: "markdown" },
+      ...MARKDOWN_LANGUAGE_ALIASES.map((language) => ({
+        scheme: "file",
+        language,
+      })),
       { scheme: "file", language: "html" },
       { scheme: "file", language: "css" },
       { scheme: "file", language: "scss" },
@@ -116,6 +121,10 @@ export async function activate(
       { scheme: "untitled", language: "json" },
       { scheme: "untitled", language: "jsonc" },
       { scheme: "untitled", language: "markdown" },
+      ...MARKDOWN_LANGUAGE_ALIASES.map((language) => ({
+        scheme: "untitled",
+        language,
+      })),
       { scheme: "untitled", language: "html" },
       { scheme: "untitled", language: "css" },
       { scheme: "untitled", language: "scss" },

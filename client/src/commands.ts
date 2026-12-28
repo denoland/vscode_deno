@@ -8,6 +8,7 @@ import {
   EXTENSION_NS,
   LANGUAGE_CLIENT_ID,
   LANGUAGE_CLIENT_NAME,
+  MARKDOWN_LANGUAGE_ALIASES,
   SERVER_SEMVER,
 } from "./constants";
 import * as tasks from "./tasks";
@@ -199,6 +200,13 @@ export function startLanguageServer(
       {
         outputChannel: extensionContext.outputChannel,
         middleware: {
+          didOpen: (document, next) => {
+            if (MARKDOWN_LANGUAGE_ALIASES.includes(document.languageId)) {
+              // The editor keeps its language mode while Deno sees Markdown.
+              return next({ ...document, languageId: "markdown" });
+            }
+            return next(document);
+          },
           workspace: {
             configuration: (params, token, next) => {
               const response =
